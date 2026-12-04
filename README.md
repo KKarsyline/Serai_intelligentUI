@@ -1,7 +1,5 @@
 # serai intelligentUI
 
-**作者**　Kitty（KKarsyline）、Codex 和 CC（Claude Code）
-
 serai intelligentUI 让聊天里的 AI 可以用一张原生交互卡片来回答你。比如你和 TA 商量书桌该摆在哪儿，TA 可以在回复里放一张草图。你在图上圈出窗户和插座，点「一起看看」，TA 就在原对话里看到你标好的那张图。换成阅读周报，同一块位置也可以是一页图表，点「上周」就切换整页数据。
 
 这个库适合已有自己的AI聊天页面、想给消息加上这类交互的人。Python 网关接收 AI 的流式输出，iOS 和 macOS 客户端用 SwiftUI 显示卡片。你可以继续用自己的 AI 服务、对话历史、消息气泡和附件服务。底层使用 **A2UI 的声明式界面协议、Express 编译器和 SwiftUI 渲染器**。[A2UI 项目](https://github.com/a2ui-project/a2ui)
