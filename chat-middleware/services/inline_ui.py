@@ -12,11 +12,11 @@ from functools import lru_cache
 import json
 import os
 
-TURN_INSTRUCTION = 'serai intelligentUI is available for this turn. 获取在这条 serai intelligentUI 回复中生成图形或交互界面的写法。在表达、解释信息、进行教学、值得一起玩的东西时可以主动使用；适合直接聊时直接回复。'
+TURN_INSTRUCTION = 'Serai IntelligentUI is available for this turn. 获取在这条 Serai IntelligentUI 回复中生成图形或交互界面的写法。在表达、解释信息、进行教学、值得一起玩的东西时可以主动使用；适合直接聊时直接回复。'
 
 NAME = "prepare_inline_ui"
 DESCRIPTION = (
-    "获取在这条 serai intelligentUI 回复中生成交互界面的写法。点选能帮 [user name] 表达、拖动能帮助理解，"
+    "获取在这条 Serai IntelligentUI 回复中生成交互界面的写法。点选能帮 [user name] 表达、拖动能帮助理解，"
     "或想到值得一起玩的东西时可以主动使用；适合直接聊时直接回复。"
 )
 API_TOOL = {

@@ -27,7 +27,7 @@
 import Foundation
 
 struct AssistantTextPacingConfiguration: Equatable, Sendable {
-    // Weir's rate is backlog / catch-up window, clamped. serai intelligentUI commits complete
+    // Weir's rate is backlog / catch-up window, clamped. Serai IntelligentUI commits complete
     // Markdown prefixes, so the driver stays near the old 34 ms coalescer's cap.
     let catchUpSeconds: Double
     let finishSeconds: Double
@@ -105,7 +105,7 @@ struct AssistantTextPacingCore {
     }
 
     // Mirrors Weir's frame: elapsed wall time earns sub-Character credit, and a
-    // long frame lands the queue instead of replaying stale animation. serai intelligentUI's
+    // long frame lands the queue instead of replaying stale animation. Serai IntelligentUI's
     // finish path uses a real deadline so history replacement has a bounded tail.
     mutating func frame(elapsedSeconds rawElapsedSeconds: Double) -> String? {
         guard needsTicks else { return nil }
@@ -258,7 +258,7 @@ final class AssistantTextPacer {
     }
 
     // Semantic boundary: land the current answer tail, then keep accepting the
-    // next answer segment. This is Weir's _catchUp(), exposed for serai intelligentUI's tools.
+    // next answer segment. This is Weir's _catchUp(), exposed for Serai IntelligentUI's tools.
     func flushVisible() {
         commit(core.catchUp())
         stopDriverIfIdle()

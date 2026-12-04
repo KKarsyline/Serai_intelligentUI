@@ -70,7 +70,7 @@ def card_capability(logic_version, host_version):
 
 
 def _legacy_tables(card, *, supports_header):
-    """Project authored tables to rows older serai intelligentUI renderers already display.
+    """Project authored tables to rows older Serai IntelligentUI renderers already display.
 
     Keep the authored component in storage for later updates. Repeated rows and
     cells resolve relative to the current item, including locally derived data.

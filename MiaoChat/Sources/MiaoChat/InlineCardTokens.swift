@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Source builds use serai intelligentUI’s card polish by default. Define SERAI_UNPOLISHED_CARDS
+/// Source builds use Serai IntelligentUI’s card polish by default. Define SERAI_UNPOLISHED_CARDS
 /// in the app target’s Swift compilation conditions to use the original appearance.
 enum InlineCardPolish {
     #if SERAI_UNPOLISHED_CARDS

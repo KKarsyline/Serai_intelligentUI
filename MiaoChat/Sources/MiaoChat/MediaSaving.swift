@@ -4,7 +4,7 @@ import Photos
 import SwiftUI
 
 /// 长按保存的公共实现:存相册(add-only)、导出到「文件」、写临时文件、触感。
-/// 聊天灯箱(ImageKit)和 serai intelligentUI 唤醒页的拍立得查看器共用。
+/// 聊天灯箱(ImageKit)和 Serai IntelligentUI 唤醒页的拍立得查看器共用。
 @MainActor
 enum MediaSaver {
     // MARK: 触感
@@ -107,7 +107,7 @@ enum MediaSaver {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("save-\(UUID().uuidString)", isDirectory: true)
         let ext = preferredExtension.isEmpty ? sniffExtension(data, isVideo: isVideo) : preferredExtension
         let safe = baseName.replacingOccurrences(of: "/", with: "_")
-        let url = dir.appendingPathComponent(safe.isEmpty ? "serai intelligentUI" : safe).appendingPathExtension(ext)
+        let url = dir.appendingPathComponent(safe.isEmpty ? "Serai IntelligentUI" : safe).appendingPathExtension(ext)
         do {
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             try data.write(to: url, options: .atomic)

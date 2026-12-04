@@ -1,6 +1,6 @@
-# serai intelligentUI
+# Serai IntelligentUI
 
-serai intelligentUI 让聊天里的 AI 可以用一张原生交互卡片来回答你。比如你和 TA 商量书桌该摆在哪儿，TA 可以在回复里放一张草图。你在图上圈出窗户和插座，点「一起看看」，TA 就在原对话里看到你标好的那张图。换成阅读周报，同一块位置也可以是一页图表，点「上周」就切换整页数据。
+Serai IntelligentUI 让聊天里的 AI 可以用一张原生交互卡片来回答你。比如你和 TA 商量书桌该摆在哪儿，TA 可以在回复里放一张草图。你在图上圈出窗户和插座，点「一起看看」，TA 就在原对话里看到你标好的那张图。换成阅读周报，同一块位置也可以是一页图表，点「上周」就切换整页数据。
 
 这个库适合已有自己的AI聊天页面、想给消息加上这类交互的人。Python 网关接收 AI 的流式输出，iOS 和 macOS 客户端用 SwiftUI 显示卡片。你可以继续用自己的 AI 服务、对话历史、消息气泡和附件服务。底层使用 **A2UI 的声明式界面协议、Express 编译器和 SwiftUI 渲染器**。[A2UI 项目](https://github.com/a2ui-project/a2ui)
 
@@ -25,13 +25,13 @@ serai intelligentUI 让聊天里的 AI 可以用一张原生交互卡片来回�
 
 ![同一只暹罗猫的两种动画：左侧自动播放，右侧随卡片操作改变心情和饱腹度](assets/showcase/svg-animation.gif)
 
-## A2UI 提供了什么，serai intelligentUI 增加了什么
+## A2UI 提供了什么，Serai IntelligentUI 增加了什么
 
-| 层次 | 使用的 A2UI 能力 | serai intelligentUI 在此基础上实现 |
+| 层次 | 使用的 A2UI 能力 | Serai IntelligentUI 在此基础上实现 |
 | --- | --- | --- |
 | 生成与渲染 | 网关用 Python Agent SDK / Core 解析 A2UI Express；客户端用 Swift 的消息处理器、`DataModel` 和 Surface 绘制原生组件。A2UI 本身支持渐进更新。 | 从 AI 的同一条回复里分出正文和多张卡，把卡片的连续修订放回正确的消息位置；普通发送、编辑、重新生成和断线续读共用这条路径。 |
-| 组件与布局 | 从 A2UI v1.0 Basic 目录派生，沿用行列、文字、输入框、按钮、选择器及其数据绑定。 | 相对所用的 Basic 目录新增 `Table`、`Frame`、`Overlay`、`Chart`，并扩展列表布局、文字角色、图标名称、选择器呈现等 11 类已有组件的字段。serai intelligentUI 的 `Chart` 使用 Apple Swift Charts，选项列表与胶囊跟随卡片配色。 |
-| 计算与动作 | A2UI 解析绑定路径和组件事件，也支持客户端注册函数。 | 每张卡可以携带自己的同步 JavaScript 程序。serai intelligentUI 把本地计算、画布、朗读、剪贴板和图片导出接到设备，把需要 AI 回应的动作送回聊天。 |
+| 组件与布局 | 从 A2UI v1.0 Basic 目录派生，沿用行列、文字、输入框、按钮、选择器及其数据绑定。 | 相对所用的 Basic 目录新增 `Table`、`Frame`、`Overlay`、`Chart`，并扩展列表布局、文字角色、图标名称、选择器呈现等 11 类已有组件的字段。Serai IntelligentUI 的 `Chart` 使用 Apple Swift Charts，选项列表与胶囊跟随卡片配色。 |
+| 计算与动作 | A2UI 解析绑定路径和组件事件，也支持客户端注册函数。 | 每张卡可以携带自己的同步 JavaScript 程序。Serai IntelligentUI 把本地计算、画布、朗读、剪贴板和图片导出接到设备，把需要 AI 回应的动作送回聊天。 |
 | 消息与历史 | Surface 有自己的标识、组件树和绑定数据。 | 将卡片归属到具体的聊天消息和分支，保存用户状态，处理重复写入与版本冲突，并按读取端能力展示同一份历史。 |
 
 组件契约可以直接对照 [表格定义](chat-middleware/services/serai_table.json)、[v2 扩展目录](chat-middleware/services/serai_v2.json) 和 [Swift 端目录及渲染入口](MiaoChat/Sources/MiaoChat/InlineUICard.swift)。
@@ -139,7 +139,7 @@ async def card_events(run_id, text_chunks):
         yield event
 ```
 
-把这些事件交给现有的 SSE 发送层，给每个事件加上本轮的 `run_id` 和单调递增的 `seq`。serai intelligentUI 的线路在 `data:` 里传 JSON，事件类型存在 JSON 的 `event` 字段中。宿主若把工具调用前后的回答分成多段，就在分段处向 `segments` 追加一个空列表。后续回合要更新来源卡时，按网关入口的写法传入 `source`、`storage` 和 `conversation_id`。[编译与事件生成](chat-middleware/services/inline_ui.py) · [消息、事件与恢复](chat-middleware/services/chat_history.py)
+把这些事件交给现有的 SSE 发送层，给每个事件加上本轮的 `run_id` 和单调递增的 `seq`。Serai IntelligentUI 的线路在 `data:` 里传 JSON，事件类型存在 JSON 的 `event` 字段中。宿主若把工具调用前后的回答分成多段，就在分段处向 `segments` 追加一个空列表。后续回合要更新来源卡时，按网关入口的写法传入 `source`、`storage` 和 `conversation_id`。[编译与事件生成](chat-middleware/services/inline_ui.py) · [消息、事件与恢复](chat-middleware/services/chat_history.py)
 
 | 客户端收到什么 | 消息列表怎样处理 |
 | --- | --- |
@@ -147,7 +147,7 @@ async def card_events(run_id, text_chunks):
 | `inline_ui` | `card` 是该修订的完整快照。按同一轮、同一张卡的 `id` 更新原视图；带 `source_message_id` 时更新对应历史消息。首份事件可携带 `inline_text_segments`。 |
 | 最终消息或重连快照 | 用正文各段及 `inline_cards` 恢复消息。`segment_index` 选文本段，`offset` 是该段未经裁剪的 UTF-8 字节偏移；用渲染器在摘要所在位置嵌入卡片。断线后可用 `after_seq` 续读。 |
 
-复用 serai intelligentUI 的 HTTP 契约时，发送请求的 JSON 使用 `inline_ui_version: 1`；支持画布、本地程序和宿主动作时，分别带上 `inline_canvas_version: 1`、`inline_logic_version: 1`、`inline_host_version: 1`。v2 客户端使用请求头 `X-Serai-Inline-Catalog: urn:serai:catalog:v2` 和 `X-Serai-Inline-Table: 2`。读历史和订阅流也沿用读取端自己的能力，让网关为该设备选择相应表示。[客户端请求与事件解码](MiaoChat/Examples/IntelligentUIDemo/IntelligentUIDemo.swift) · [兼容读取](chat-middleware/services/inline_ui_store.py)
+复用 Serai IntelligentUI 的 HTTP 契约时，发送请求的 JSON 使用 `inline_ui_version: 1`；支持画布、本地程序和宿主动作时，分别带上 `inline_canvas_version: 1`、`inline_logic_version: 1`、`inline_host_version: 1`。v2 客户端使用请求头 `X-Serai-Inline-Catalog: urn:serai:catalog:v2` 和 `X-Serai-Inline-Table: 2`。读历史和订阅流也沿用读取端自己的能力，让网关为该设备选择相应表示。[客户端请求与事件解码](MiaoChat/Examples/IntelligentUIDemo/IntelligentUIDemo.swift) · [兼容读取](chat-middleware/services/inline_ui_store.py)
 
 ### 3. 在消息里挂载卡片
 
@@ -191,15 +191,15 @@ IntelligentCardView(
 
 **正文字体由接入的应用决定。** 默认使用系统字体。聊天应用如果有自己的正文字体，在创建卡片之前把 `InlineCardType.bodyFontName` 设为宿主已注册字体的 PostScript 名称。标题、指标和注释保留各自的字号层次，并随系统辅助字号缩放。[字体入口](MiaoChat/Sources/MiaoChat/InlineCardTokens.swift)
 
-**serai intelligentUI 美化默认开启。** 这是编译选项。它控制卡面的明暗与分组配色、标题字重、间距、按钮外观等，两种外观共用同一份卡片数据和交互逻辑。
+**Serai IntelligentUI 美化默认开启。** 这是编译选项。它控制卡面的明暗与分组配色、标题字重、间距、按钮外观等，两种外观共用同一份卡片数据和交互逻辑。
 
 | 想使用的外观 | 在编译卡片源码的 target 中设置 |
 | --- | --- |
-| serai intelligentUI 美化 | 使用默认设置。若之前关过，移除 `SERAI_UNPOLISHED_CARDS` 并重新构建。 |
+| Serai IntelligentUI 美化 | 使用默认设置。若之前关过，移除 `SERAI_UNPOLISHED_CARDS` 并重新构建。 |
 | 基础外观 | 在 `MiaoChat/Package.swift` 中给 **IntelligentUI 库 target** 的 `swiftSettings` 加上 `.define("SERAI_UNPOLISHED_CARDS")` 并重新构建。本地也可以直接运行 `swift run -Xswiftc -DSERAI_UNPOLISHED_CARDS IntelligentUIDemo` 比较两种外观。 |
 
 ## 致谢
 
-特别感谢 [A2UI](https://github.com/a2ui-project/a2ui) 的作者和贡献者。serai intelligentUI 用 A2UI Express 把 AI 写的界面编译成组件，再通过 A2UI 的 SwiftUI 渲染器把它们显示在聊天里。沿着上游提供的目录扩展接口，我们加入了自己的图表、表格和页面布局。
+特别感谢 [A2UI](https://github.com/a2ui-project/a2ui) 的作者和贡献者。Serai IntelligentUI 用 A2UI Express 把 AI 写的界面编译成组件，再通过 A2UI 的 SwiftUI 渲染器把它们显示在聊天里。沿着上游提供的目录扩展接口，我们加入了自己的图表、表格和页面布局。
 
 也感谢下面几个项目的维护者。卡片能在设备上运行 AI 写的小程序，用的是 [QuickJS](https://bellard.org/quickjs/)；普通 SVG 插画由 [SwiftDraw](https://github.com/swhitty/SwiftDraw) 绘制。在原聊天宿主中，[ChatLayout](MiaoChat/Vendor/ChatLayout/README.md) 负责 iOS 消息列表的排版，[SwiftStreamingMarkdown](MiaoChat/Vendor/SwiftStreamingMarkdown/README.md) 让卡片前后的正文能边生成边显示。

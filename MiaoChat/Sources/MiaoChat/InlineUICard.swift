@@ -766,7 +766,7 @@ private struct InlineChoicePickerNode: View {
         } else if let value = node.dataBinding(for: "value") as DataBinding<[String]>?,
                   case .path = value.identity, let options {
             // Inline pickers (the default list and chips, single or multiple choice) drawn with the card's
-            // accent, ink and type. Upstream paints them with Color.accentColor, which is system blue in serai intelligentUI.
+            // accent, ink and type. Upstream paints them with Color.accentColor, which is system blue in Serai IntelligentUI.
             let label = node.string(for: "label") ?? ""
             let multiple = (node.string(for: "variant") ?? "mutuallyExclusive") != "mutuallyExclusive"
             let chips = node.string(for: "displayStyle") == "chips"
@@ -1488,7 +1488,7 @@ struct InlineUICardView: View {
             #if os(iOS)
             let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
             try FileManager.default.createDirectory(at:dir,withIntermediateDirectories:true)
-            let url = dir.appendingPathComponent("serai intelligentUI.png")
+            let url = dir.appendingPathComponent("Serai IntelligentUI.png")
             do { try png.write(to:url,options:.atomic) } catch { try? FileManager.default.removeItem(at:dir); throw error }
             let item = CardRuntime.ShareItem(component:button,url:url)
             sharedFile = item
@@ -1497,7 +1497,7 @@ struct InlineUICardView: View {
             #else
             let panel = NSSavePanel()
             panel.allowedContentTypes = [.png]
-            panel.nameFieldStringValue = "serai intelligentUI.png"
+            panel.nameFieldStringValue = "Serai IntelligentUI.png"
             runtime.updateHost(button,"sharing")
             panel.begin { response in
                 guard response == .OK, let url=panel.url else { runtime.updateHost(button,"cancelled"); return }
