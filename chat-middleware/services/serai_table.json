@@ -1,0 +1,1 @@
+{"type":"object","properties":{"component":{"const":"Table"},"rows":{"oneOf":[{"type":"array","items":{"type":"array","items":{"type":"string"}}},{"$ref":"common_types.json#/$defs/DataBinding"}]},"header":{"type":"array","items":{"type":"string"}}},"required":["component","rows"],"additionalProperties":false}

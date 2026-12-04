@@ -1,0 +1,7 @@
+fastapi==0.136.1
+aiosqlite==0.21.0
+httpx==0.28.1
+a2ui-agent-sdk==0.12.1
+a2ui-core==0.7.1
+python-multipart==0.0.20
+uvicorn==0.47.0
